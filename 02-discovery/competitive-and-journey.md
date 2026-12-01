@@ -6,11 +6,11 @@
 
 ## Responses
 
-- **Role, who are you solving for?:** _(not filled in)_
-- **Goal, what is this user ultimately trying to achieve?:** _(not filled in)_
-- **Friction, the main barrier (moment of misery) stopping them:** _(not filled in)_
-- **External tools the user is forced to use:** _(not filled in)_
-- **The process, the 3–5 manual steps they take:** _(not filled in)_
-- **Core frustration, where the process feels most "broken":** _(not filled in)_
-- **The evidence, a quote or behavior from the research:** _(not filled in)_
-- **Journey map, a shareable link or the map file you committed:** _(not filled in)_
+- **Role, who are you solving for?:** The Dispatcher: a dispatcher at a regional delivery fleet who assigns and reassigns routes and tracks every driver and stop from the RouteLogic board.
+- **Goal, what is this user ultimately trying to achieve?:** See what is really happening on the road at any moment, so they can react to changes without chasing drivers.
+- **Friction, the main barrier (moment of misery) stopping them:** *"I can't trust the board."* Completed stops stay "in progress" on the board for 20–60 minutes, and a reassignment takes 8–15 minutes to reach the driver with no push notification. The dispatcher can't tell whether the driver got the change, so they message the driver on WhatsApp.
+- **External tools the user is forced to use:** A WhatsApp group with the drivers, which has become "the real system". They also phone drivers when changes don't land. Our inference, still to be confirmed in interviews: they track which stops are really done in their head or on paper, and correct RouteLogic by hand afterwards.
+- **The process, the 3–5 manual steps they take:** 1) Make the reassignment in RouteLogic. 2) Send the same change to the driver on WhatsApp, because there's no push notification or delivery confirmation. 3) Call the driver if there's no reply. 4) Ask the group which stops are really done, because the board lags 20–60 minutes. 5) Piece together the real state of the day from chat, calls and the stale board, then reconcile RouteLogic later.
+- **Core frustration, where the process feels most "broken":** Every change has to be made twice, and the dispatcher reacts to the past instead of the present. With no confirmation and a stale board, they never know whether a decision reached the road. Meanwhile the record of the day ends up scattered across personal chats that can't be searched or reported on. That is how the WhatsApp workaround undermines the reporting and compliance customers pay for, weakens the case for renewing, and makes a *"leaner competitor that just does routing well"* look like the safer choice.
+- **The evidence, a quote or behavior from the research:** *"I can't trust the board."* *"We keep a WhatsApp group as the real system."* The product health review found driver status updates lagging 20–60 minutes on the dispatch board, and route reassignments taking 8–15 minutes to reach drivers with no push notification.
+- **Journey map, a shareable link or the map file you committed:** [`journey-map.md`](./journey-map.md): a 4-stage future-state journey for The Dispatcher (Start the Day → Reassign in Real Time → Monitor the Live Day → Close the Day). It shows how RouteLogic Foundations replaces the WhatsApp workaround with a live, trusted board.
