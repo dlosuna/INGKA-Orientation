@@ -20,25 +20,25 @@ Your goal: lead the RouteLogic Foundations initiative and build the case for whe
 
 _The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
 
-> If we do nothing for 12 months, RouteLogic will lose the job site first and then the account. Customers are already telling us so: *"We keep a WhatsApp group as the real system."* *"I can't trust the board."* *"We're evaluating a leaner competitor that just does routing well."* Routing-first competitors don't need our compliance and reporting depth to win. They win drivers and dispatchers with a fast, reliable daily loop. The enterprise layer we charge for then becomes a dashboard of stale data that nobody trusts. Within one renewal cycle, that turns into downgrades and churn in the accounts we can least afford to lose.
+> If we do nothing for 12 months, RouteLogic's complexity will cost us the accounts that matter. **Complexity is now the churn reason in 4 of 5 churning accounts**, up from 1 of 8 two years ago. **Coordinator NPS has collapsed 30 points (+18 → -12)**, and coordinators now lose **31 minutes a day to manual workarounds**, up from ~9. Customers are already telling us where this ends: *"We keep a WhatsApp group as the real system."* *"I can't trust the board."* *"We're evaluating a leaner competitor that just does routing well."* A leaner competitor doesn't need our compliance and reporting depth to win; it only has to be simpler for the daily work. When that work moves into WhatsApp, the enterprise layer we charge for ends up reporting on a day that never happened in RouteLogic. Within one renewal cycle, that means downgrades and churn in the accounts we can least afford to lose.
 
 ## 3. The moment of misery
 
 _The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
 
-> The user is currently forced to run the day on WhatsApp, because RouteLogic can't keep up with the road. A dispatcher reassigns a stop. The change takes **8–15 minutes** to reach the driver and comes with **no push notification**, so the driver keeps driving the old route. On the dispatch board, completed stops still show as "in progress" for **20–60 minutes**, so the dispatcher can't see what is really happening. They message the driver on WhatsApp instead. The driver's side breaks too. Routes go **blank offline**, **proof-of-delivery photos can fail silently** on weak signal, and marking a stop delivered takes **three taps across three screens**. So the photo goes to the group chat as well. Every stop that matters now happens twice: once in WhatsApp, where the decisions are made, and later (or never) in RouteLogic. This is not an edge case. It is the daily loop between every dispatcher and every driver.
+> The user is currently forced to leave RouteLogic as soon as routes are assigned and run the rest of the day on WhatsApp. The coordinator starts in RouteLogic: 94% load the fleet view, and the board itself scores well (4.1/5). Then the workflow gets in the way. Assigning routes takes **8.2 min vs a 4-min benchmark**. Logging compliance checks takes **14.6 min vs 3 min, nearly 5× longer**. Shift handoff takes 11.3 min vs 4.5, and the daily report 9.7 min vs 3. So **69% of coordinators abandon the workflow after route assignment**. Only 31% complete the shift handoff, and just 18% file the daily report. Handoffs, status checks and changes move to the WhatsApp group and phone calls. This is not an edge case. It is how most coordinators work every day. With the real day happening off-platform, the board and the reports it feeds fall behind, which is why customers say *"I can't trust the board."* Sync delays make it worse: route reassignments take 8–15 min to reach drivers, and status updates lag 20–60 min.
 
 ## 4. Problem hook
 
 _One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
 
-> We must stop losing our accounts to leaner, routing-first competitors by making the dispatcher–driver loop real-time and reliable enough that fleets stop running their operations on WhatsApp. If the board can't be trusted, nothing we sell on top of it can.
+> We must stop losing accounts to complexity (now the churn reason in 4 of 5 churning accounts) by making the coordinator's daily workflow after route assignment fast enough that fleets stop running the day on WhatsApp. That workflow covers compliance, handoff and reporting, and today it takes 36 minutes against a 10.5-minute benchmark. When the work leaves RouteLogic, the board and the reports go with it.
 
 ## 5. Value proposition
 
 _Who it's for, the new value, and why it's urgent to launch now._
 
-> For **dispatchers and drivers in regional fleets**, we will **make RouteLogic the live operating loop of the day. Route changes reach the driver in seconds with a push alert. Routes stay available offline. Stop status and delivery proof sync reliably, with a clear "received" confirmation. Core actions take one tap. The board finally reflects the road, so the reporting and compliance customers pay for is built on real-time truth**, because **customers are already running operations on WhatsApp and evaluating leaner routing competitors. Every renewal we face before we fix the daily loop is a renewal we can lose.**
+> For **coordinators (dispatchers) in regional fleets**, we will **make RouteLogic the fastest way to run the whole dispatch day. Routes get assigned in one pass. Compliance checks come pre-filled and take about 3 minutes instead of 15. Shift handoff takes one tap. The daily report builds itself from the day's data. Features coordinators don't use move out of the way. The board and the reports customers pay for then reflect the real day**, because **complexity is now the main reason accounts churn, coordinator NPS has fallen 30 points, and the Velocity pilot already showed +34% route-assign speed. Simplification works, and every renewal before it ships is at risk.**
 
 ## 6. Cold-read self-review
 
@@ -46,13 +46,13 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 
 | Question | Your answer |
 |---|---|
-| Is the business risk high-stakes enough to justify a new initiative? | _____ |
-| Is the moment of misery systemic, or just an edge case? | _____ |
-| Does the value proposition actually remove the obstacle? | _____ |
+| Is the business risk high-stakes enough to justify a new initiative? | Yes. Complexity is now the churn reason in 4 of 5 churning accounts (up from 1 of 8), coordinator NPS fell 30 points, and customers are already evaluating a leaner competitor. |
+| Is the moment of misery systemic, or just an edge case? | Systemic. 69% of coordinators abandon the workflow after route assignment, each loses 31 min a day to workarounds, and Compliance CSAT is weak for both coordinators (2.2) and drivers (2.8). |
+| Does the value proposition actually remove the obstacle? | Mostly. It targets the three steps with the biggest drop-off and time gaps, and the Velocity pilot (+34% route-assign speed) shows simplification works. Open risk: WhatsApp habits may persist even once the tool is faster, which the pilot must test. |
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+> Based on interviews (*"We keep a WhatsApp group as the real system"*, *"I can't trust the board"*), a 69% coordinator drop-off after route assignment, compliance logging at 14.6 min vs a 3-min benchmark, and complexity cited by 4 of 5 churning accounts, I believe that simplifying the post-assignment workflow (compliance, shift handoff, daily report) for coordinators will result in them running the full dispatch day in RouteLogic instead of WhatsApp. This will be measured by a 50% reduction in daily time lost to manual workarounds (31 → ≤15 min). I will protect manager CSAT for Reporting (4.5) and Compliance (3.9), and make a go/no-go decision after an 8-week pilot. See [`../03-analytics/hypothesis-and-metrics.md`](../03-analytics/hypothesis-and-metrics.md).
 
 ## Link to full artifact
 

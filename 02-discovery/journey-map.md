@@ -1,12 +1,12 @@
 # Future-State Journey Map: The Dispatcher
 
-> Initiative: **RouteLogic Foundations**. Builds on [`../01-product-thinking/problem-hook.md`](../01-product-thinking/problem-hook.md) (§5 Value proposition), [`competitive-and-journey.md`](./competitive-and-journey.md) and [`strategic-map.md`](../01-product-thinking/strategic-map.md).
+> Initiative: **RouteLogic Foundations**. Builds on [`../01-product-thinking/problem-hook.md`](../01-product-thinking/problem-hook.md) (§5 Value proposition), [`competitive-and-journey.md`](./competitive-and-journey.md) and [`strategic-map.md`](../01-product-thinking/strategic-map.md). Updated with the Module 3 data snapshots ([`../03-analytics/hypothesis-and-metrics.md`](../03-analytics/hypothesis-and-metrics.md)).
 
 | | |
 |---|---|
 | **Persona** | The Dispatcher: assigns and reassigns routes, and tracks every driver and stop from the RouteLogic board. |
 | **Goal** | See what is really happening on the road at any moment, and react to changes without chasing drivers. |
-| **Today's friction** | *"I can't trust the board."* Status lags 20–60 min and reassignments take 8–15 min with no push alert, so *"We keep a WhatsApp group as the real system."* |
+| **Today's friction** | The workflow after route assignment is too slow. Compliance takes 14.6 min vs 3, so **69% abandon after route assignment**, the day moves to WhatsApp, and *"I can't trust the board."* |
 | **Strategy** | Make work simple again: strip away legacy noise and make RouteLogic the fastest tool for everyday work. |
 
 ## Visual timeline
@@ -15,38 +15,38 @@
 timeline
     title The Dispatcher's day with RouteLogic Foundations
     section Morning
-        1. Start the Day : Focused live board : Core actions on one screen : Routes cached offline
-    section During the route
-        2. Reassign in Real Time : One-tap reassignment : Push alert within seconds : Driver acknowledges receipt
-        3. Monitor the Live Day : Stops turn "done" live : Confirmed proof of delivery : Delays spotted early
-    section End of day
-        4. Close the Day : No reconciliation : Order-linked audit trail : Trusted reports
+        1. Start the Day : Focused board : Legacy features hidden : Fleet loaded fast
+        2. Assign Routes : One-pass optimizer : About 4 min vs 8.2 today
+    section During the day
+        3. Log Compliance : Pre-filled checks : About 3 min vs 14.6 today : No drop-off point
+    section End of shift
+        4. Hand Off & Close : One-tap handoff : Auto-built daily report : Trusted board
 ```
 
 ## The 4 stages
 
 1. **Start the Day**
-   - **User Action:** Opens a focused dispatch board, legacy panels hidden → every route and driver at a glance.
-   - **Internal State:** Starts confident, not anxious → no WhatsApp roll call to check who's where.
-   - **Pain Point Addressed:** Core actions surfaced on one screen → no digging through menus built for admins.
+   - **User Action:** Opens a focused board with legacy panels hidden → fleet loaded in under a minute.
+   - **Internal State:** Clear-headed, not overwhelmed → sees only the three tools used daily.
+   - **Pain Point Addressed:** Low-use features moved out of the way → no noise from 8%-adoption reporting tools.
 
-2. **Reassign in Real Time**
-   - **User Action:** Reassigns a stop in one tap → change pushed to the driver within seconds.
-   - **Internal State:** Calm and certain → driver's "received" tick confirms the change landed.
-   - **Pain Point Addressed:** Push alert plus acknowledgement → replaces the 8–15 minute silent delay and WhatsApp follow-up.
+2. **Assign Routes**
+   - **User Action:** Accepts optimizer routes in one pass, tweaks exceptions → routes assigned in about 4 minutes.
+   - **Internal State:** Confident in the plan → no second-guessing in WhatsApp.
+   - **Pain Point Addressed:** Cuts the 8.2-minute assignment step toward the 4-minute benchmark → builds on Velocity pilot's +34%.
 
-3. **Monitor the Live Day**
-   - **User Action:** Watches stops turn "done" as drivers complete them → spots delays while they're fixable.
-   - **Internal State:** In control and proactive → reacting to now, not to an hour ago.
-   - **Pain Point Addressed:** Real-time status and confirmed proof of delivery → ends the 20–60 minute lag and chat photos.
+3. **Log Compliance**
+   - **User Action:** Confirms pre-filled compliance checks on one screen → done in about 3 minutes.
+   - **Internal State:** Stays in flow → no reason to leave RouteLogic after assignment.
+   - **Pain Point Addressed:** Replaces the 14.6-minute checklist → the step where 69% of coordinators abandon.
 
-4. **Close the Day**
-   - **User Action:** Closes the day straight from the board → no re-typing from WhatsApp or calls.
-   - **Internal State:** Trusts the numbers → shares reports with leadership without caveats.
-   - **Pain Point Addressed:** Every change and proof logged against the order → audit-ready reporting, no reconciliation.
+4. **Hand Off & Close**
+   - **User Action:** Hands off the shift in one tap; daily report builds itself → day closed.
+   - **Internal State:** Trusts the board and the numbers → no WhatsApp recap, no caveats.
+   - **Pain Point Addressed:** Removes the 11.3-minute handoff and 9.7-minute report → only 31% and 18% finish today.
 
 ## 3 competitive advantages over the manual workaround
 
-1. **Speed:** One action updates driver and board together → faster than typing a WhatsApp message.
-2. **Certainty:** Push alerts with acknowledgements tied to each stop → dispatcher knows instead of guessing.
-3. **Record:** Every decision is captured on the order automatically → trusted reporting, compliance and proof at renewal.
+1. **Speed:** Whole workflow near best-in-class benchmarks → recovers most of the 31 minutes lost daily.
+2. **Single record:** Assignments, checks and handoffs live in one place → board reflects the real day.
+3. **Audit-ready by default:** Compliance and daily report captured as work happens → trusted reporting at renewal.
