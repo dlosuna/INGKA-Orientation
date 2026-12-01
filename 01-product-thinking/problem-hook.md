@@ -1,4 +1,4 @@
-# Problem Hook & Value Proposition: [StreamLine / RouteLogic / your initiative]
+# Problem Hook & Value Proposition: RouteLogic Foundations
 
 > **Module 1 · ★ Deliverable 1.** Repo file `01-product-thinking/problem-hook.md` — part of your submission.
 > Do the lab in the **Module 1 · Exercise 2 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
@@ -6,7 +6,7 @@
 
 ## 1. Chosen scenario
 
-**Path:** _StreamLine Spotlight (B2C) · RouteLogic Velocity (B2B) · my own initiative_
+**Path:** RouteLogic Velocity (B2B)
 
 RouteLogic · B2B
  
@@ -20,25 +20,25 @@ Your goal: lead the RouteLogic Foundations initiative and build the case for whe
 
 _The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
 
-> If we do nothing for 12 months, the company will become a back-office reporting tool that sits on top of data it doesn't actually capture. Field work like proof of delivery, damage, exceptions and route changes will keep running through phone photos and group texts, so the compliance records and executive dashboards our enterprise customers pay for will be incomplete, late and hard to defend in an audit. Mobile-first, field-native competitors will win the drivers and dispatchers first, then use that real-time data to move up into reporting and compliance. As renewals come up, our largest accounts will question the platform's ROI ("we pay for RouteLogic but run operations on WhatsApp"). Expect seat contraction, churn risk on key accounts, and a weaker position against competitors who own the job site.
+> If we do nothing for 12 months, RouteLogic will lose the job site first and then the account. Customers are already telling us so: *"We keep a WhatsApp group as the real system."* *"I can't trust the board."* *"We're evaluating a leaner competitor that just does routing well."* Routing-first competitors don't need our compliance and reporting depth to win. They win drivers and dispatchers with a fast, reliable daily loop. The enterprise layer we charge for then becomes a dashboard of stale data that nobody trusts. Within one renewal cycle, that turns into downgrades and churn in the accounts we can least afford to lose.
 
 ## 3. The moment of misery
 
 _The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
 
-> The user is currently forced to snap a photo of a damaged or refused delivery on their personal phone, text it with a voice note to the dispatcher group chat, and keep going. Back at the depot, the dispatcher scrolls through hundreds of messages to match each photo to an order and re-types it into RouteLogic. That can be hours or days later, and some photos never get matched. RouteLogic has no mobile flow that fits the 30 seconds a driver has at the door, so there is never an in-app record at the moment of truth. Disputes, claims and compliance audits then rely on a chat history instead of the system of record.
+> The user is currently forced to run the day on WhatsApp, because RouteLogic can't keep up with the road. A dispatcher reassigns a stop. The change takes **8–15 minutes** to reach the driver and comes with **no push notification**, so the driver keeps driving the old route. On the dispatch board, completed stops still show as "in progress" for **20–60 minutes**, so the dispatcher can't see what is really happening. They message the driver on WhatsApp instead. The driver's side breaks too. Routes go **blank offline**, **proof-of-delivery photos can fail silently** on weak signal, and marking a stop delivered takes **three taps across three screens**. So the photo goes to the group chat as well. Every stop that matters now happens twice: once in WhatsApp, where the decisions are made, and later (or never) in RouteLogic. This is not an edge case. It is the daily loop between every dispatcher and every driver.
 
 ## 4. Problem hook
 
 _One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
 
-> We must stop RouteLogic from becoming a back-office tool our enterprise customers question at renewal by replacing the phone-photo-and-group-text workaround with a 30-second, in-app capture of delivery proof and exceptions. Today drivers capture nothing in RouteLogic at the doorstep, so the compliance and reporting value our largest accounts pay for depends on field data that never reaches the platform.
+> We must stop losing our accounts to leaner, routing-first competitors by making the dispatcher–driver loop real-time and reliable enough that fleets stop running their operations on WhatsApp. If the board can't be trusted, nothing we sell on top of it can.
 
 ## 5. Value proposition
 
 _Who it's for, the new value, and why it's urgent to launch now._
 
-> For **delivery drivers and dispatchers in regional fleets**, we will **turn every doorstep photo, signature and exception into a structured, order-linked RouteLogic record in under 30 seconds. It works offline and is as fast as sending a text, and it flows straight into the compliance and executive reporting enterprise customers already rely on**, because **field-first competitors are winning the job site now. Every month our customers' operational truth stays in group chats, their records stay incomplete and our ROI case at renewal gets weaker.**
+> For **dispatchers and drivers in regional fleets**, we will **make RouteLogic the live operating loop of the day. Route changes reach the driver in seconds with a push alert. Routes stay available offline. Stop status and delivery proof sync reliably, with a clear "received" confirmation. Core actions take one tap. The board finally reflects the road, so the reporting and compliance customers pay for is built on real-time truth**, because **customers are already running operations on WhatsApp and evaluating leaner routing competitors. Every renewal we face before we fix the daily loop is a renewal we can lose.**
 
 ## 6. Cold-read self-review
 
