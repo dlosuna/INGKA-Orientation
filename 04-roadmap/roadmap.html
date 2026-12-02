@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic Velocity · Roadmap</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --panel: #ffffff;
+    --ink: #1b2333;
+    --muted: #5b6577;
+    --line: #e2e6ee;
+    --brand: #0b5cff;
+    --brand-dark: #0a2a66;
+    --qw: #12a150;   --qw-bg: #e6f6ed;
+    --mp: #2563eb;   --mp-bg: #e7efff;
+    --fi: #c98a00;   --fi-bg: #fff5dc;
+    --ts: #d6344a;   --ts-bg: #fde8eb;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(120deg, var(--brand-dark), var(--brand));
+    color: #fff;
+    padding: 28px 32px 22px;
+  }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: .2px; }
+  header h1 span { font-weight: 400; opacity: .8; }
+  header p { margin: 6px 0 0; opacity: .9; font-size: 14px; }
+  .team { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .chip {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+  main { padding: 24px 32px 40px; max-width: 1400px; margin: 0 auto; }
+
+  .anchors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .anchor {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .anchor h4 { margin: 0 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+  .anchor p { margin: 0; font-size: 14px; }
+  .anchor strong { color: var(--brand-dark); }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-bottom: 16px;
+  }
+  .toolbar .label { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  .filter {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .filter.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .toolbar input {
+    margin-left: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    min-width: 220px;
+  }
+  .hint { font-size: 12px; color: var(--muted); margin: -6px 0 14px; }
+
+  .lanes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 960px) { .lanes { grid-template-columns: 1fr; } }
+  .lane {
+    background: #eef1f7;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    min-height: 240px;
+    transition: background .15s, border-color .15s;
+  }
+  .lane.drag-over { background: #e1e9ff; border-color: var(--brand); }
+  .lane-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+  .lane-head h2 { margin: 0; font-size: 16px; letter-spacing: .6px; }
+  .lane-head .count {
+    font-size: 12px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 999px; padding: 2px 9px; color: var(--muted);
+  }
+  .lane-sub { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .lane.now  .lane-head h2 { color: var(--qw); }
+  .lane.next .lane-head h2 { color: var(--mp); }
+  .lane.later .lane-head h2 { color: var(--muted); }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: grab;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+    transition: box-shadow .15s, transform .15s;
+  }
+  .card:hover { box-shadow: 0 4px 14px rgba(16,24,40,.08); transform: translateY(-1px); }
+  .card.dragging { opacity: .45; }
+  .card.hidden { display: none; }
+  .card[data-q="qw"] { border-left-color: var(--qw); }
+  .card[data-q="mp"] { border-left-color: var(--mp); }
+  .card[data-q="fi"] { border-left-color: var(--fi); }
+  .card[data-q="ts"] { border-left-color: var(--ts); }
+  .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .card h3 { margin: 0; font-size: 15px; }
+  .card h3 .id { color: var(--muted); font-weight: 500; margin-right: 4px; }
+  .badge {
+    flex-shrink: 0;
+    font-size: 11px; font-weight: 600;
+    border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+  }
+  .badge.qw { background: var(--qw-bg); color: var(--qw); }
+  .badge.mp { background: var(--mp-bg); color: var(--mp); }
+  .badge.fi { background: var(--fi-bg); color: #9a6a00; }
+  .badge.ts { background: var(--ts-bg); color: var(--ts); }
+  .card p.rationale { margin: 8px 0 0; font-size: 13px; color: #374052; }
+  .scores { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .score {
+    font-size: 11px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px;
+  }
+  .score b { color: var(--ink); }
+  .tag-override { font-size: 11px; color: var(--brand); border-color: #c9d8ff; background: #f1f5ff; }
+  .details { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+  .card.open .details { display: block; }
+  .toggle { background: none; border: 0; color: var(--brand); font-size: 12px; padding: 0; margin-top: 8px; cursor: pointer; }
+
+  .cut {
+    margin-top: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .cut h2 { margin: 0 0 4px; font-size: 16px; color: var(--ts); letter-spacing: .6px; }
+  .cut > p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .cut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .cut .card { cursor: default; background: #fcfcfd; }
+  .cut .card h3 { text-decoration: line-through; text-decoration-color: rgba(214,52,74,.5); }
+  .protect {
+    margin-top: 14px; font-size: 13px;
+    background: var(--ts-bg); color: #7a1f2b;
+    border-radius: 8px; padding: 10px 12px;
+  }
+
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 20px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 0 24px; }
+  .reset { margin-left: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>RouteLogic Velocity <span>· Coordinator Workflow Roadmap</span></h1>
+  <p>Keep the whole dispatch day in RouteLogic so coordinators stop running operations on WhatsApp.</p>
+  <div class="team">
+    <span class="chip">👩‍💻 2 Engineers</span>
+    <span class="chip">🎨 1 Designer</span>
+    <span class="chip">🤝 1 CS Lead</span>
+    <span class="chip">🧪 Pilot: 4 weeks · 3 accounts</span>
+    <span class="chip">🚀 GA: weeks 5–8</span>
+  </div>
+</header>
+
+<main>
+  <section class="anchors" aria-label="Strategic anchors">
+    <div class="anchor"><h4>Persona</h4><p><strong>The Dispatcher (Coordinator)</strong>: runs the fleet's day from RouteLogic</p></div>
+    <div class="anchor"><h4>Moment of misery</h4><p>Compliance takes <strong>14.6 min vs 3</strong>, so <strong>69%</strong> abandon after route assignment</p></div>
+    <div class="anchor"><h4>Primary metric</h4><p>Compliance completion <strong>48% → ≥65%</strong></p></div>
+    <div class="anchor"><h4>Guardrail</h4><p>Manager CSAT: Reporting <strong>≥4.3</strong> · Compliance <strong>≥3.8</strong></p></div>
+  </section>
+
+  <div class="toolbar">
+    <span class="label">Filter:</span>
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="qw">Quick Win</button>
+    <button class="filter" data-filter="mp">Major Project</button>
+    <button class="filter" data-filter="fi">Fill-In</button>
+    <button class="filter" data-filter="ts">Time Sinker</button>
+    <button class="filter reset" id="reset" title="Restore the original plan">↺ Reset</button>
+    <input type="search" id="search" placeholder="Search features…" aria-label="Search features">
+  </div>
+  <p class="hint">Drag cards between lanes to explore trade-offs. Click “Details” to see the scores.</p>
+
+  <section class="lanes">
+    <div class="lane now" data-lane="now">
+      <div class="lane-head"><h2>NOW</h2><span class="count"></span></div>
+      <p class="lane-sub">Pilot · 4 weeks · 3 accounts</p>
+    </div>
+    <div class="lane next" data-lane="next">
+      <div class="lane-head"><h2>NEXT</h2><span class="count"></span></div>
+      <p class="lane-sub">GA Release · weeks 5–8</p>
+    </div>
+    <div class="lane later" data-lane="later">
+      <div class="lane-head"><h2>LATER</h2><span class="count"></span></div>
+      <p class="lane-sub">Backlog · revisit after GA results</p>
+    </div>
+  </section>
+
+  <section class="cut" aria-label="Cut list">
+    <h2>✂ CUT LIST</h2>
+    <p>Deliberately out of scope. Each fails the primary metric, the persona, or both.</p>
+    <div class="cut-grid" data-lane="cut"></div>
+    <div class="protect"><strong>The “no” we're protecting:</strong> no manager dashboard for Sales (B8). Managers already rate Reporting 4.5/5. Coordinators are the ones abandoning the workflow (69%) and driving the NPS collapse (+18 → -12).</div>
+  </section>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--qw)"></i>Quick Win: high value, low effort</span>
+    <span><i class="dot" style="background:var(--mp)"></i>Major Project: high value, high effort</span>
+    <span><i class="dot" style="background:var(--fi)"></i>Fill-In: low value, low effort</span>
+    <span><i class="dot" style="background:var(--ts)"></i>Time Sinker: low value, high effort</span>
+  </div>
+</main>
+
+<footer>RouteLogic Velocity · Value 5 = directly moves compliance completion · Effort 1 = days, 5 = more than the pilot window</footer>
+
+<script>
+  const QUADRANTS = {
+    qw: "Quick Win",
+    mp: "Major Project",
+    fi: "Fill-In",
+    ts: "Time Sinker"
+  };
+
+  const FEATURES = [
+    { id: "B1", name: "One-Click Compliance Checklist", lane: "now", q: "qw", value: 5, effort: 3,
+      rationale: "The only feature that directly attacks the 14.6 vs 3-min compliance step where coordinators leave for WhatsApp.",
+      details: "Primary-metric driver: compliance completion 48% → ≥65%; compliance time 14.6 → ≤5 min. Origin: M3 data." },
+    { id: "B5", name: "Step Progress Indicator", lane: "now", q: "qw", value: 4, effort: 1, override: "AI 3 → PM 4",
+      rationale: "The cheapest lever on the steepest funnel drop, from route assignment (71%) to compliance (48%). It amplifies B1.",
+      details: "PM override: the AI scored this as a Fill-In (Value 3). The M3 funnel supports a Quick Win. Origin: M3 funnel." },
+    { id: "B3", name: "Shift Handoff Wizard", lane: "now", q: "qw", value: 4, effort: 3,
+      rationale: "Targets the next drop-off (only 31% complete the handoff) and gives WhatsApp handoffs an in-app home.",
+      details: "Saves ~6.8 min/day; moves the north star (full workflow completion 18% → ≥36%). Origin: M2 UXR." },
+    { id: "B6", name: "Driver Alert Notifications", lane: "next", q: "fi", value: 3, effort: 3,
+      rationale: "Fixes the 8–15 min silent reassignment delay behind “I can't trust the board”. Needed for GA confidence.",
+      details: "Serves board trust and drivers, not compliance completion, so it ships after the pilot. Origin: M2 interview." },
+    { id: "B9", name: "Compliance Audit Trail Export", lane: "next", q: "fi", value: 2, effort: 2,
+      rationale: "Protects the Compliance guardrail (3.9) by proving the simpler checklist is still audit-ready.",
+      details: "Guardrail insurance for managers and Legal before the GA rollout. Origin: Legal/CS." },
+    { id: "B4", name: "Mobile-First Coordinator Dashboard", lane: "later", q: "mp", value: 4, effort: 5,
+      rationale: "Strongest long-term bet, but a new mobile surface would use up the whole team. Revisit once the pilot validates the workflow.",
+      details: "Core dispatch, compliance and handoff in 2 taps. Origin: M2 journey." },
+    { id: "B2", name: "Smart Daily Report Auto-Fill", lane: "later", q: "ts", value: 3, effort: 4,
+      rationale: "Last workflow step and not the primary metric; AI-generated reports risk the Reporting guardrail (4.5).",
+      details: "Descope to template pre-fill first, which turns it into a Fill-In. Origin: M3 data." },
+    { id: "B7", name: "Contextual AI ETA Display", lane: "cut", q: "fi", value: 1, effort: 3,
+      rationale: "Only 11% adoption. A headline feature that doesn't touch the persona's friction and adds legacy noise.",
+      details: "Origin: M3 adoption." },
+    { id: "B8", name: "Fleet Analytics Manager View", lane: "cut", q: "ts", value: 1, effort: 4,
+      rationale: "A Sales request for managers, who already rate Reporting 4.5: wrong persona, wrong metric, big build.",
+      details: "Origin: Sales." },
+    { id: "B10", name: "In-App Coordinator Training", lane: "cut", q: "fi", value: 2, effort: 2,
+      rationale: "The problem is the workflow, not skill: experienced coordinators abandon too.",
+      details: "Origin: CS." }
+  ];
+
+  const initial = FEATURES.map(f => f.lane);
+  let activeFilter = "all";
+
+  function cardHTML(f) {
+    return `
+      <div class="card-top">
+        <h3><span class="id">${f.id}</span>${f.name}</h3>
+        <span class="badge ${f.q}">${QUADRANTS[f.q]}</span>
+      </div>
+      <p class="rationale">${f.rationale}</p>
+      <div class="scores">
+        <span class="score">Value <b>${f.value}</b>/5</span>
+        <span class="score">Effort <b>${f.effort}</b>/5</span>
+        ${f.override ? `<span class="score tag-override">✎ Override ${f.override}</span>` : ""}
+      </div>
+      <button class="toggle" type="button">Details ▾</button>
+      <div class="details">${f.details}</div>`;
+  }
+
+  function render() {
+    document.querySelectorAll("[data-lane]").forEach(laneEl => {
+      laneEl.querySelectorAll(".card").forEach(c => c.remove());
+    });
+    const term = document.getElementById("search").value.trim().toLowerCase();
+
+    FEATURES.forEach(f => {
+      const el = document.createElement("article");
+      el.className = "card";
+      el.dataset.id = f.id;
+      el.dataset.q = f.q;
+      el.innerHTML = cardHTML(f);
+      if (f.lane !== "cut") el.draggable = true;
+
+      const matchesFilter = activeFilter === "all" || f.q === activeFilter;
+      const matchesSearch = !term || `${f.id} ${f.name} ${f.rationale}`.toLowerCase().includes(term);
+      if (!matchesFilter || !matchesSearch) el.classList.add("hidden");
+
+      el.querySelector(".toggle").addEventListener("click", e => {
+        e.stopPropagation();
+        el.classList.toggle("open");
+        e.target.textContent = el.classList.contains("open") ? "Details ▴" : "Details ▾";
+      });
+      el.addEventListener("dragstart", e => {
+        el.classList.add("dragging");
+        e.dataTransfer.setData("text/plain", f.id);
+      });
+      el.addEventListener("dragend", () => el.classList.remove("dragging"));
+
+      document.querySelector(`[data-lane="${f.lane}"]`).appendChild(el);
+    });
+
+    document.querySelectorAll(".lane").forEach(laneEl => {
+      const n = FEATURES.filter(f => f.lane === laneEl.dataset.lane).length;
+      laneEl.querySelector(".count").textContent = `${n} ${n === 1 ? "feature" : "features"}`;
+    });
+  }
+
+  document.querySelectorAll(".lane").forEach(laneEl => {
+    laneEl.addEventListener("dragover", e => { e.preventDefault(); laneEl.classList.add("drag-over"); });
+    laneEl.addEventListener("dragleave", () => laneEl.classList.remove("drag-over"));
+    laneEl.addEventListener("drop", e => {
+      e.preventDefault();
+      laneEl.classList.remove("drag-over");
+      const f = FEATURES.find(x => x.id === e.dataTransfer.getData("text/plain"));
+      if (f) { f.lane = laneEl.dataset.lane; render(); }
+    });
+  });
+
+  document.querySelectorAll(".filter[data-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter[data-filter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      render();
+    });
+  });
+
+  document.getElementById("search").addEventListener("input", render);
+  document.getElementById("reset").addEventListener("click", () => {
+    FEATURES.forEach((f, i) => { f.lane = initial[i]; });
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
