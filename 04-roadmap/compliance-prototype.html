@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic · One-Click Compliance Checklist (Prototype)</title>
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<style>
+  :root {
+    --brand: #0b5cff; --brand-dark: #0a2a66; --ink: #1b2333; --muted: #5b6577;
+    --line: #e2e6ee; --bg: #f4f6fa; --ok: #12a150; --ok-bg: #e6f6ed;
+    --warn: #b97800; --warn-bg: #fff5dc; --bad: #d6344a; --bad-bg: #fde8eb;
+    --info-bg: #eef3ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+  .topbar { background: var(--brand-dark); color: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 16px; }
+  .topbar b { font-size: 17px; }
+  .topbar .crumb { opacity: .75; font-size: 13px; }
+  .topbar .who { margin-left: auto; font-size: 12px; opacity: .8; }
+  .layout { display: grid; grid-template-columns: 1fr 300px; gap: 20px; max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .side .panel { padding: 16px; margin-bottom: 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .btn { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 8px 14px; font-size: 14px; cursor: pointer; font-weight: 500; }
+  .btn:hover { border-color: #c5ccd8; }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn.primary:hover { background: #094ad0; }
+  .btn.big { padding: 12px 20px; font-size: 15px; }
+  .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .btn.danger { color: var(--bad); border-color: #f3b7c0; }
+  .btn.link { border: 0; background: none; color: var(--brand); padding: 4px 0; }
+  .btn[aria-disabled="true"], .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+  .success { background: var(--ok-bg); border-color: #bfe6cf; }
+  .next { background: var(--info-bg); border-color: #cddbff; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .next .grow { flex: 1; min-width: 220px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .banner { border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 14px; }
+  .banner.info { background: var(--info-bg); color: var(--brand-dark); }
+  .banner.warn { background: var(--warn-bg); color: #7a5200; }
+  .banner.bad { background: var(--bad-bg); color: #8a1f2d; }
+  .banner.ok { background: var(--ok-bg); color: #0d6b36; }
+
+  .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; position: sticky; top: 0; background: #fff; padding: 10px 0 12px; z-index: 5; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .toolbar .stat { font-size: 13px; color: var(--muted); }
+  .toolbar .stat b { color: var(--ink); }
+  .toolbar .spacer { flex: 1; }
+  .timer { font-variant-numeric: tabular-nums; }
+
+  .item { border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .item.confirmed { border-left-color: var(--ok); background: #fbfefc; }
+  .item.exception { border-left-color: var(--bad); background: #fffafb; }
+  .item.review { border-left-color: var(--warn); }
+  .item.missing { border-left-color: var(--bad); }
+  .item-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .item-head h3 { margin: 0; font-size: 15px; }
+  .item-head .route { color: var(--muted); font-size: 13px; }
+  .item-head .actions { margin-left: auto; display: flex; gap: 6px; }
+  .badge { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad); }
+  .badge.info { background: var(--info-bg); color: var(--brand); }
+  .fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+  @media (max-width: 700px) { .fields { grid-template-columns: 1fr 1fr; } }
+  .field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); margin-bottom: 2px; }
+  .field .val { font-size: 14px; }
+  .field .val.changed { background: var(--warn-bg); border-radius: 4px; padding: 0 4px; }
+  .field .val.edited { background: #f1e9ff; border-radius: 4px; padding: 0 4px; }
+  .field input, .field select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; }
+  .field input.req, .field select.req { border-color: var(--bad); background: #fffafb; }
+  .note { font-size: 13px; margin-top: 8px; }
+  .note.warn { color: var(--warn); }
+  .note.bad { color: var(--bad); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+  @media (max-width: 700px) { .stats { grid-template-columns: 1fr 1fr; } }
+  .stat-box { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .stat-box .n { font-size: 22px; font-weight: 700; }
+  .stat-box .l { font-size: 12px; color: var(--muted); }
+  pre { background: #0f172a; color: #d6e2ff; padding: 12px; border-radius: 8px; font-size: 12px; overflow: auto; max-height: 260px; }
+
+  .ctrl { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 13px; }
+  .ctrl select { padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); font-size: 13px; }
+  .switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch span { position: absolute; inset: 0; background: #cfd5e0; border-radius: 999px; cursor: pointer; transition: .15s; }
+  .switch span::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .15s; }
+  .switch input:checked + span { background: var(--ok); }
+  .switch input:checked + span::before { transform: translateX(18px); }
+  .events { font-family: ui-monospace, Menlo, monospace; font-size: 11px; max-height: 220px; overflow: auto; }
+  .events div { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .events b { color: var(--brand); }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; z-index: 20; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+  .legacy-steps { display: flex; gap: 6px; margin: 12px 0; flex-wrap: wrap; }
+  .legacy-steps span { font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; color: var(--muted); }
+  .legacy-steps span.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .flash { animation: flash 1.2s ease-out; }
+  @keyframes flash { 0% { box-shadow: 0 0 0 4px rgba(214,52,74,.45); } 100% { box-shadow: 0 0 0 0 rgba(214,52,74,0); } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+// ---------- Mock data (no APIs, no DB) ----------
+const COORDINATOR_ID = "C-1042";
+const ACCOUNT_ID = "ACC-NORDLINE-03";
+
+const addDays = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const TODAY = addDays(0);
+const daysUntil = (s) => Math.round((new Date(s + "T00:00:00") - new Date(TODAY + "T00:00:00")) / 86400000);
+const fmtDate = (s) => s ? new Date(s + "T00:00:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "—";
+const fmtTime = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const nowStamp = () => new Date().toISOString();
+const shortLabel = (f) => f.label.replace(" valid until", "");
+
+const FIELDS = [
+  { key: "driver", label: "Driver", type: "text" },
+  { key: "licenceExp", label: "Licence valid until", type: "date", doc: true },
+  { key: "inspectionExp", label: "Inspection valid until", type: "date", doc: true },
+  { key: "safety", label: "Pre-trip safety check", type: "select", options: ["Pass", "Fail"] },
+];
+
+const SCENARIOS = {
+  busy: {
+    label: "Busy day (exceptions)",
+    vehicles: [
+      { id: "V-12", vehicle: "Van 12", route: "North Loop · 18 stops", yDriver: "Ana Ruiz",
+        pre: { driver: "Ana Ruiz", licenceExp: addDays(420), inspectionExp: addDays(210), safety: "Pass" } },
+      { id: "V-07", vehicle: "Van 07", route: "Harbour · 22 stops", yDriver: "Tom Berg",
+        pre: { driver: "Leo Martín", licenceExp: addDays(600), inspectionExp: addDays(160), safety: "Pass" } },
+      { id: "T-03", vehicle: "Truck 03", route: "Industrial Park · 9 stops", yDriver: "Sara Kim",
+        pre: { driver: "Sara Kim", licenceExp: addDays(5), inspectionExp: addDays(90), safety: "Pass" } },
+      { id: "V-21", vehicle: "Van 21", route: "City Centre · 31 stops", yDriver: "Omar Haddad",
+        pre: { driver: "Omar Haddad", licenceExp: addDays(380), inspectionExp: addDays(-2), safety: "Pass" } },
+      { id: "V-15", vehicle: "Van 15 (new to fleet)", route: "Airport · 14 stops", yDriver: null,
+        pre: { driver: "Mia Novak", licenceExp: null, inspectionExp: null, safety: null } },
+    ],
+  },
+  quiet: {
+    label: "Quiet day (nothing changed)",
+    vehicles: [
+      { id: "V-12", vehicle: "Van 12", route: "North Loop · 18 stops", yDriver: "Ana Ruiz",
+        pre: { driver: "Ana Ruiz", licenceExp: addDays(420), inspectionExp: addDays(210), safety: "Pass" } },
+      { id: "V-07", vehicle: "Van 07", route: "Harbour · 22 stops", yDriver: "Tom Berg",
+        pre: { driver: "Tom Berg", licenceExp: addDays(600), inspectionExp: addDays(160), safety: "Pass" } },
+      { id: "T-03", vehicle: "Truck 03", route: "Industrial Park · 9 stops", yDriver: "Sara Kim",
+        pre: { driver: "Sara Kim", licenceExp: addDays(300), inspectionExp: addDays(90), safety: "Pass" } },
+      { id: "V-21", vehicle: "Van 21", route: "City Centre · 31 stops", yDriver: "Omar Haddad",
+        pre: { driver: "Omar Haddad", licenceExp: addDays(380), inspectionExp: addDays(45), safety: "Pass" } },
+    ],
+  },
+};
+
+const buildItems = (scenarioKey) => SCENARIOS[scenarioKey].vehicles.map((v) => ({
+  ...v,
+  values: Object.fromEntries(FIELDS.map((f) => [f.key, v.pre[f.key] || ""])),
+  status: "pending",
+  reviewed: false,
+  editing: false,
+  exceptionNote: "",
+}));
+
+// ---------- Derived rules (functional requirements + smart behaviours) ----------
+function analyse(item) {
+  const missing = FIELDS.filter((f) => !item.values[f.key]);
+  const edited = FIELDS.filter((f) => item.pre[f.key] && item.values[f.key] !== item.pre[f.key]);
+  const isNew = !item.yDriver;
+  const changed = !isNew && item.pre.driver !== item.yDriver;
+  const expired = FIELDS.filter((f) => f.doc && item.values[f.key] && daysUntil(item.values[f.key]) < 0);
+  const expiring = FIELDS.filter((f) => f.doc && item.values[f.key] && daysUntil(item.values[f.key]) >= 0 && daysUntil(item.values[f.key]) <= 7);
+  const failed = item.values.safety === "Fail";
+  const blocked = expired.length > 0 || failed;
+  const needsReview = (changed || isNew) && !item.reviewed;
+  const canConfirm = item.status === "pending" && missing.length === 0 && !blocked;
+  const eligibleForAll = canConfirm && !needsReview;
+  return { missing, edited, isNew, changed, expired, expiring, failed, blocked, needsReview, canConfirm, eligibleForAll };
+}
+
+// ---------- App ----------
+function App() {
+  const [flagOn, setFlagOn] = useState(true);
+  const [routesAssigned, setRoutesAssigned] = useState(true);
+  const [scenario, setScenario] = useState("busy");
+  const [screen, setScreen] = useState("board");
+  const [items, setItems] = useState(() => buildItems("busy"));
+  const [startedAt, setStartedAt] = useState(null);
+  const [clicks, setClicks] = useState(0);
+  const [record, setRecord] = useState(null);
+  const [events, setEvents] = useState([]);
+  const [toast, setToast] = useState("");
+  const [restored, setRestored] = useState(false);
+  const [now, setNow] = useState(Date.now());
+  const fieldRefs = useRef({});
+
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 2600); return () => clearTimeout(t); }, [toast]);
+  useEffect(() => { if (screen !== "checklist") return; const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [screen]);
+
+  const logEvent = (name, extra = {}) => setEvents((e) => [{ event: name, timestamp: nowStamp(), coordinator_id: COORDINATOR_ID, account_id: ACCOUNT_ID, ...extra }, ...e]);
+  const tap = () => setClicks((c) => c + 1);
+
+  const resetAll = (sc = scenario) => {
+    setItems(buildItems(sc)); setScreen("board"); setStartedAt(null); setClicks(0);
+    setRecord(null); setEvents([]); setRestored(false);
+  };
+
+  const analysed = items.map((it) => ({ it, a: analyse(it) }));
+  const totalFields = items.length * FIELDS.length;
+  const prefilled = items.reduce((n, it) => n + FIELDS.filter((f) => it.pre[f.key]).length, 0);
+  const prefillRate = Math.round((prefilled / totalFields) * 100);
+  const confirmedCount = items.filter((i) => i.status === "confirmed").length;
+  const exceptionCount = items.filter((i) => i.status === "exception").length;
+  const pendingCount = items.filter((i) => i.status === "pending").length;
+  const anyMissing = analysed.some(({ a }) => a.missing.length > 0);
+  const eligible = analysed.filter(({ a }) => a.eligibleForAll);
+
+  // --- Screen transitions ---
+  const startCompliance = () => {
+    tap();
+    if (!flagOn) { setScreen("legacy"); return; }
+    if (!startedAt) { setStartedAt(Date.now()); logEvent("compliance_started"); setRestored(false); }
+    else { setRestored(pendingCount < items.length || items.some((i) => analyse(i).edited.length)); }
+    setScreen("checklist");
+  };
+
+  const update = (id, patch) => setItems((list) => list.map((i) => (i.id === id ? { ...i, ...patch } : i)));
+  const setValue = (id, key, value) => setItems((list) => list.map((i) => (i.id === id ? { ...i, values: { ...i.values, [key]: value } } : i)));
+
+  const confirmAll = () => {
+    tap();
+    if (anyMissing) {
+      const first = analysed.find(({ a }) => a.missing.length)?.it;
+      const key = first && analyse(first).missing[0].key;
+      const el = fieldRefs.current[`${first.id}-${key}`];
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus(); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+      setToast("Fill the missing mandatory fields first");
+      return;
+    }
+    if (!eligible.length) { setToast("Nothing left to bulk-confirm. Review the highlighted items."); return; }
+    const ids = new Set(eligible.map(({ it }) => it.id));
+    setItems((list) => list.map((i) => (ids.has(i.id) ? { ...i, status: "confirmed", editing: false } : i)));
+    setToast(`${ids.size} item${ids.size > 1 ? "s" : ""} confirmed`);
+  };
+
+  const complete = () => {
+    if (pendingCount > 0 || anyMissing) return;
+    tap();
+    if (record) { setScreen("done"); setToast("Already completed today"); return; }
+    const completedAt = Date.now();
+    const durationMs = completedAt - startedAt;
+    const rec = {
+      record_type: "DAILY_COMPLIANCE",
+      schema_version: "2.3",
+      account_id: ACCOUNT_ID,
+      coordinator_id: COORDINATOR_ID,
+      date: TODAY,
+      submitted_at: new Date(completedAt).toISOString(),
+      vehicles: items.map((i) => ({
+        vehicle_id: i.id,
+        driver_name: i.values.driver,
+        licence_valid_until: i.values.licenceExp,
+        inspection_valid_until: i.values.inspectionExp,
+        pre_trip_check: i.values.safety.toUpperCase(),
+        status: i.status === "confirmed" ? "COMPLIANT" : "EXCEPTION",
+        exception_note: i.status === "exception" ? i.exceptionNote : (analyse(i).edited.length ? `Edited: ${analyse(i).edited.map((f) => f.label).join(", ")}` : null),
+      })),
+    };
+    setRecord({ ...rec, _meta: { durationMs, clicks: clicks + 1 } });
+    logEvent("compliance_completed", { duration_ms: durationMs, items: items.length, exceptions: exceptionCount });
+    setScreen("done");
+  };
+
+  // ---------- Screens ----------
+  const Board = () => (
+    <div className="panel">
+      <h1>Route assignment</h1>
+      <p className="sub">Morning dispatch · {fmtDate(TODAY)}</p>
+      {!routesAssigned ? (
+        <div className="card">
+          <h2>Assign routes first</h2>
+          <p className="muted">Daily compliance appears once today's routes are assigned.</p>
+          <button className="btn primary" onClick={() => setRoutesAssigned(true)}>Assign routes via optimizer</button>
+        </div>
+      ) : (
+        <>
+          <div className="card success">
+            <h2>✓ Routes assigned</h2>
+            <span className="muted">{items.length} vehicles · {items.reduce((n, i) => n + parseInt(i.route.split("· ")[1]), 0)} stops · optimizer plan accepted</span>
+          </div>
+          {record ? (
+            <div className="card next">
+              <div className="grow">
+                <h2>✓ Compliance already completed today</h2>
+                <span className="muted">Submitted at {new Date(record.submitted_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · {record.vehicles.length} vehicles</span>
+              </div>
+              <button className="btn" onClick={() => setScreen("done")}>View record</button>
+            </div>
+          ) : (
+            <div className="card next">
+              <div className="grow">
+                <h2>Next: Daily compliance (≈3 min)</h2>
+                <span className="muted">
+                  {startedAt ? `In progress · ${confirmedCount + exceptionCount} of ${items.length} done. Your progress is saved.` : `${prefillRate}% pre-filled from your fleet data. Review exceptions, confirm the rest.`}
+                </span>
+              </div>
+              <button className="btn primary big" onClick={startCompliance}>{startedAt ? "Resume compliance" : "Start compliance"}</button>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+
+  const Legacy = () => (
+    <div className="panel">
+      <h1>Compliance checks</h1>
+      <div className="banner warn">The feature flag is off for this account, so the legacy multi-step flow is shown.</div>
+      <div className="legacy-steps">{["Vehicles", "Drivers", "Licences", "Inspections", "Safety", "Review"].map((s, i) => <span key={s} className={i === 0 ? "on" : ""}>Step {i + 1} · {s}</span>)}</div>
+      <p className="muted">Step 1 of 6: enter each vehicle's details manually… (legacy flow, ~14.6 min on average)</p>
+      <button className="btn" onClick={() => setScreen("board")}>← Back to board</button>
+    </div>
+  );
+
+  const Item = ({ it, a }) => {
+    const cls = it.status === "confirmed" ? "confirmed" : it.status === "exception" ? "exception" : a.missing.length ? "missing" : a.needsReview || a.blocked ? "review" : "";
+    const showInputs = (f) => it.status === "pending" && (it.editing || !it.pre[f.key]);
+    return (
+      <div className={`item ${cls}`}>
+        <div className="item-head">
+          <h3>{it.vehicle}</h3>
+          <span className="route">{it.route}</span>
+          {it.status === "confirmed" && <span className="badge ok">Confirmed</span>}
+          {it.status === "exception" && <span className="badge bad">Exception logged</span>}
+          {it.status === "pending" && a.isNew && <span className="badge info">New: no data yet</span>}
+          {it.status === "pending" && a.changed && !it.reviewed && <span className="badge warn">Changed since yesterday</span>}
+          {a.expiring.map((f) => <span key={f.key} className="badge warn">⚠ {f.label.split(" ")[0]} expires in {daysUntil(it.values[f.key])}d</span>)}
+          {a.blocked && it.status === "pending" && <span className="badge bad">Blocked</span>}
+          {a.edited.length > 0 && <span className="badge info">Edited</span>}
+          <div className="actions">
+            {it.status === "pending" && !a.blocked && (
+              <button className="btn" onClick={() => { tap(); update(it.id, { editing: !it.editing }); }}>{it.editing ? "Done editing" : "Edit"}</button>
+            )}
+            {it.status === "pending" && a.blocked && (
+              <>
+                <button className="btn" onClick={() => { tap(); update(it.id, { editing: !it.editing }); }}>{it.editing ? "Done" : "Update"}</button>
+                <button className="btn danger" onClick={() => { tap(); update(it.id, { status: "exception", editing: false, exceptionNote: a.failed ? "Failed pre-trip safety check · vehicle off road" : `${a.expired.map(shortLabel).join(", ")} expired · vehicle off road` }); }}>Log exception</button>
+              </>
+            )}
+            {it.status === "pending" && !a.blocked && (a.needsReview || !a.eligibleForAll) && (
+              <button className="btn primary" disabled={!a.canConfirm} onClick={() => { tap(); update(it.id, { status: "confirmed", reviewed: true, editing: false }); }}>Review &amp; confirm</button>
+            )}
+            {it.status !== "pending" && (
+              <button className="btn link" onClick={() => { tap(); update(it.id, { status: "pending", exceptionNote: "" }); }}>Undo</button>
+            )}
+          </div>
+        </div>
+
+        <div className="fields">
+          {FIELDS.map((f) => {
+            const v = it.values[f.key];
+            const isMissing = !v;
+            const isChanged = f.key === "driver" && a.changed;
+            const isEdited = a.edited.some((e) => e.key === f.key);
+            return (
+              <div className="field" key={f.key}>
+                <label>{f.label}{!it.pre[f.key] && " *"}</label>
+                {showInputs(f) ? (
+                  f.type === "select" ? (
+                    <select ref={(el) => (fieldRefs.current[`${it.id}-${f.key}`] = el)} className={isMissing ? "req" : ""} value={v} onChange={(e) => setValue(it.id, f.key, e.target.value)}>
+                      <option value="">Select…</option>
+                      {f.options.map((o) => <option key={o}>{o}</option>)}
+                    </select>
+                  ) : (
+                    <input ref={(el) => (fieldRefs.current[`${it.id}-${f.key}`] = el)} className={isMissing ? "req" : ""} type={f.type} value={v} placeholder="Required" onChange={(e) => setValue(it.id, f.key, e.target.value)} />
+                  )
+                ) : (
+                  <div className={`val ${isChanged ? "changed" : ""} ${isEdited ? "edited" : ""}`}>
+                    {f.type === "date" ? fmtDate(v) : v}
+                    {isChanged && <div className="muted">yesterday: {it.yDriver}</div>}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {it.status === "pending" && a.missing.length > 0 && <div className="note bad">Mandatory: {a.missing.length} field{a.missing.length > 1 ? "s" : ""} can't be pre-filled. Enter them to continue.</div>}
+        {it.status === "pending" && a.expired.length > 0 && <div className="note bad">{a.expired.map(shortLabel).join(", ")} expired {Math.abs(daysUntil(it.values[a.expired[0].key]))} day(s) ago. This item can't be confirmed. Update the date if it was renewed, or log an exception.</div>}
+        {it.status === "pending" && a.failed && <div className="note bad">Pre-trip safety check failed. This item can't be confirmed.</div>}
+        {it.status === "exception" && <div className="note bad">Exception: {it.exceptionNote}</div>}
+      </div>
+    );
+  };
+
+  const Checklist = () => (
+    <div className="panel">
+      <button className="btn link" onClick={() => { tap(); setScreen("board"); }}>← Back to board</button>
+      <h1>Daily compliance</h1>
+      <p className="sub">{fmtDate(TODAY)} · {items.length} vehicles · {prefillRate}% pre-filled from your fleet data and yesterday's answers</p>
+      {restored && <div className="banner info">Progress restored. Pick up where you left off.</div>}
+
+      <div className="toolbar">
+        <button className="btn primary big" aria-disabled={anyMissing || !eligible.length} onClick={confirmAll}>
+          ✓ Confirm all{eligible.length ? ` (${eligible.length})` : ""}
+        </button>
+        <span className="stat"><b>{confirmedCount}</b> confirmed · <b>{exceptionCount}</b> exceptions · <b>{pendingCount}</b> to review</span>
+        <span className="spacer" />
+        <span className="stat timer">⏱ {fmtTime(now - (startedAt || now))}</span>
+        <button className="btn ok big" disabled={pendingCount > 0 || anyMissing} onClick={complete}>Complete compliance</button>
+      </div>
+
+      {anyMissing && <div className="banner bad">"Confirm all" is disabled until the mandatory fields are filled. Click it to jump to the first missing field.</div>}
+      {analysed.map(({ it, a }) => <React.Fragment key={it.id}>{Item({ it, a })}</React.Fragment>)}
+    </div>
+  );
+
+  const Done = () => {
+    const exceptions = record.vehicles.filter((v) => v.status === "EXCEPTION" || v.exception_note);
+    return (
+      <div className="panel">
+        <div className="banner ok"><b>✓ Compliance complete.</b> Saved to today's compliance record. Manager reports are unchanged.</div>
+        <h1>Compliance summary</h1>
+        <p className="sub">{fmtDate(TODAY)} · {ACCOUNT_ID} · coordinator {COORDINATOR_ID}</p>
+        <div className="stats">
+          <div className="stat-box"><div className="n">{record.vehicles.filter((v) => v.status === "COMPLIANT").length}</div><div className="l">Items confirmed</div></div>
+          <div className="stat-box"><div className="n">{exceptions.length}</div><div className="l">Exceptions logged</div></div>
+          <div className="stat-box"><div className="n">{fmtTime(record._meta.durationMs)}</div><div className="l">Time taken (target ≤ 5:00)</div></div>
+          <div className="stat-box"><div className="n">{record._meta.clicks}</div><div className="l">Clicks (target ≤ 3 on a quiet day)</div></div>
+        </div>
+        {exceptions.length > 0 && (
+          <div className="card">
+            <h2>Exceptions</h2>
+            {exceptions.map((v) => <div key={v.vehicle_id} className="note bad">{v.vehicle_id}: {v.exception_note}</div>)}
+          </div>
+        )}
+        <details>
+          <summary className="muted">View saved record (existing DAILY_COMPLIANCE format)</summary>
+          <pre>{JSON.stringify((({ _meta, ...r }) => r)(record), null, 2)}</pre>
+        </details>
+        <div style={{ display: "flex", gap: 10, marginTop: 16, flexWrap: "wrap" }}>
+          <button className="btn primary big" onClick={() => setToast("Shift handoff is out of scope for this prototype (B3)")}>Next: Shift handoff →</button>
+          <button className="btn big" onClick={() => setScreen("board")}>Back to board</button>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <>
+      <div className="topbar">
+        <b>RouteLogic</b>
+        <span className="crumb">Dispatch / {screen === "board" ? "Route assignment" : screen === "done" ? "Compliance summary" : "Daily compliance"}</span>
+        <span className="who">Coordinator {COORDINATOR_ID} · {ACCOUNT_ID}</span>
+      </div>
+      <div className="layout">
+        <main>
+          {screen === "board" && Board()}
+          {screen === "legacy" && Legacy()}
+          {screen === "checklist" && Checklist()}
+          {screen === "done" && record && Done()}
+        </main>
+        <aside className="side">
+          <div className="panel">
+            <h2>Prototype controls</h2>
+            <div className="ctrl"><span>Feature flag (B1)</span><label className="switch"><input type="checkbox" checked={flagOn} onChange={(e) => { setFlagOn(e.target.checked); setScreen("board"); }} /><span /></label></div>
+            <div className="ctrl"><span>Routes assigned</span><label className="switch"><input type="checkbox" checked={routesAssigned} onChange={(e) => { setRoutesAssigned(e.target.checked); setScreen("board"); }} /><span /></label></div>
+            <div className="ctrl"><span>Scenario</span>
+              <select value={scenario} onChange={(e) => { setScenario(e.target.value); resetAll(e.target.value); }}>
+                {Object.entries(SCENARIOS).map(([k, s]) => <option key={k} value={k}>{s.label}</option>)}
+              </select>
+            </div>
+            <button className="btn" style={{ width: "100%" }} onClick={() => resetAll()}>↺ Reset day</button>
+          </div>
+          <div className="panel">
+            <h2>Event log</h2>
+            <div className="events">
+              {events.length === 0 && <span className="muted">No events yet.</span>}
+              {events.map((e, i) => (
+                <div key={i}><b>{e.event}</b><br />{e.timestamp}<br />coord={e.coordinator_id} · acct={e.account_id}{e.duration_ms != null && <><br />duration={fmtTime(e.duration_ms)} · exceptions={e.exceptions}</>}</div>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </div>
+      {toast && <div className="toast">{toast}</div>}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
