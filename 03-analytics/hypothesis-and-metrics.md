@@ -5,6 +5,9 @@
 > It feeds the **Problem, Value & Hypothesis** slide of your Module 6 final deck.
 
 ## Pre-work · Hypothesis check
+
+> *Captured before the data, as the M1/M2 starting view ("the board lags"). The M3 snapshots below overturned that framing. The reconciled problem, hypothesis and metrics that follow are the final position used in Modules 4–6.*
+
 - **Role , who you are solving for (from M2):** The Dispatcher: a dispatcher at a regional delivery fleet who assigns and reassigns routes and tracks every driver and stop from the RouteLogic board.
 - **Goal , what this user is ultimately trying to achieve:** See what is really happening on the road at any moment, so they can react to changes without chasing drivers.
 - **Friction / moment of misery , the specific pain blocking their goal:** *"I can't trust the board."* Completed stops stay "in progress" for 20–60 minutes, and a reassignment takes 8–15 minutes to reach the driver with no push notification. The dispatcher can't tell whether the change landed.
@@ -28,12 +31,12 @@
 - **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** **Behaviour change:** coordinators complete the full dispatch day in RouteLogic and stop using WhatsApp for handoffs and status. **Churn:** this removes complexity, the churn reason in 4 of 5 churning accounts. **Retention:** coordinator NPS recovers and seats are retained at renewal. **Revenue:** the enterprise reporting and compliance customers pay for is built on complete data, which protects renewals against leaner competitors.
 - **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** **Compliance completion rate, 48% → ≥65%** (see *Primary metric* below). Diagnostic: compliance logging time, 14.6 → ≤5 min.
 - **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Manager CSAT on **Reporting (stay ≥4.3, today 4.5)** and **Compliance (stay ≥3.8, today 3.9)**. Simplifying the frontline must not erode the enterprise depth the economic buyer pays for.
-- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** An **8-week pilot with 3–5 fleets**, with at least 4 weeks of post-launch data. **Scale** if compliance time is ≤5 min, daily time lost is ≤15 min, workflow completion is ≥36%, and the guardrails hold. **Pivot** if time drops but completion doesn't move (that would mean WhatsApp is habit, not slowness). **Kill or rethink** if compliance time is still above ~10 min at week 8, or if a guardrail is breached.
+- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** A **4-week controlled pilot**: B1 on for 3 at-risk accounts vs 3 matched control accounts (see [`../05-experimentation/experimentation-plan.md`](../05-experimentation/experimentation-plan.md)). **Ship to GA** if compliance completion is ≥65% (7-day average) and ≥10 points above control, logging time is ≤5 min, and both guardrails hold. **Iterate** if completion is 55–64% or the pre-fill edit rate is above 30%. **Pivot** if time drops but completion doesn't move against control (the WhatsApp habit, not slowness, is the blocker). **Kill** if completion is below 55% at week 4 or a guardrail is breached.
 - **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** If we simplify compliance, shift handoff and daily reporting for **coordinators (The Dispatcher)**, they will run the full dispatch day in RouteLogic instead of WhatsApp. We will know it's working when **compliance logging drops from 14.6 to ≤5 min** and **daily time lost to workarounds falls from 31 to ≤15 min**, while **manager CSAT for Reporting and Compliance holds**.
 
 ## Finalized product hypothesis
 
-> Based on interviews (*"We keep a WhatsApp group as the real system"*, *"I can't trust the board"*), a **69% coordinator drop-off after route assignment**, compliance logging at **14.6 min vs a 3-min benchmark**, and complexity cited by **4 of 5 churning accounts**, I believe that **simplifying the post-assignment workflow (compliance checks, shift handoff, daily report)** for **coordinators (The Dispatcher)** will result in **them running the full dispatch day in RouteLogic instead of WhatsApp**, as measured by a **50% reduction in daily time lost to manual workarounds (31 → ≤15 min)**. I will protect **manager CSAT for Reporting (4.5) and Compliance (3.9)** and make a go/no-go decision after **an 8-week pilot with a small group of fleets**.
+> Based on interviews (*"We keep a WhatsApp group as the real system"*, *"I can't trust the board"*), a **69% coordinator drop-off after route assignment**, compliance logging at **14.6 min vs a 3-min benchmark**, and complexity cited by **4 of 5 churning accounts**, I believe that **simplifying the post-assignment workflow (compliance checks, shift handoff, daily report)** for **coordinators (The Dispatcher)** will result in **them running the full dispatch day in RouteLogic instead of WhatsApp**, as measured by a **50% reduction in daily time lost to manual workarounds (31 → ≤15 min)**. I will protect **manager CSAT for Reporting (4.5) and Compliance (3.9)** and make a go/no-go decision after **a 4-week controlled pilot (3 at-risk accounts with B1 vs 3 matched control accounts; see [`../05-experimentation/experimentation-plan.md`](../05-experimentation/experimentation-plan.md))**.
 
 > *Refinement note:* the M1/M2 framing (pre-work above) put the pain in board sync latency. The snapshots show coordinators use the board heavily and rate it well (91% adoption; Core Dispatch CSAT 4.1). The bottleneck is the workflow after route assignment. The hypothesis now targets that workflow, with the board-trust problem as a consequence rather than the cause.
 
@@ -46,11 +49,11 @@
 | _Leading indicator (secondary):_ Daily time lost to manual workarounds | Leading | 31 → ≤15 min | The hypothesis metric. It ties the workflow fix to coordinator NPS (+18 → -12) and the complexity-driven churn |
 | _Guardrail:_ Manager CSAT on Reporting and Compliance | Guardrail | Stay ≥4.3 (Reporting) and ≥3.8 (Compliance) | Simplifying the frontline must not erode the enterprise depth that managers, the economic buyers, value and pay for |
 
-*Targets are proposed. Confirm the baselines and the pilot scope before the go/no-go.*
+*These targets are locked as the pilot's go/no-go criteria (see Module 5).*
 
 ## Primary metric
 
-**Compliance completion rate: the share of coordinators who complete compliance checks in RouteLogic each day.** Baseline: **48%** (Snapshot 2: 71% assign routes, but only 48% log compliance). Target: **≥ 65% within the 8-week pilot**, closing most of the gap to the 71% who assign routes.
+**Compliance completion rate: the share of coordinators who complete compliance checks in RouteLogic each day.** Baseline: **48%** (Snapshot 2: 71% assign routes, but only 48% log compliance). Target: **≥ 65% by the end of the 4-week pilot**, closing most of the gap to the 71% who assign routes.
 
 - **It measures behaviour, not speed:** the hypothesis is that coordinators stay in RouteLogic instead of moving to WhatsApp.
 - **It sits at the biggest point of pain:** compliance has the largest drop-off, the largest time gap (+11.6 min) and weak CSAT (2.2).
@@ -65,4 +68,4 @@
 | Business outcome | Daily time lost to workarounds; Coordinator NPS; accounts churning over complexity | 31 → ≤15 min; recover from -12; below 4 of 5 |
 | Guardrail | Manager CSAT on Reporting and Compliance | Stay ≥4.3 and ≥3.8 |
 
-*The ≥65% target is proposed. Validate it before the pilot starts.*
+*≥65% is the Module 5 ship threshold.*

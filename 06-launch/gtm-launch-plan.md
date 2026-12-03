@@ -68,7 +68,7 @@
 
 ## 7 · Timeline
 
-- **Week 1:** Flag on for the 3 pilot accounts; launch dashboard live; CS kick-off with each pilot account.
+- **Week 1:** Flag on for the 3 pilot accounts, with 3 matched control accounts tracked on the current flow ([M5 experiment](../05-experimentation/experimentation-plan.md)); launch dashboard live; CS kick-off with each pilot account.
 - **Weeks 2–3:** Weekly pilot check-ins; track completion, time, edit rate and guardrails; collect quotes. Support owner named by the end of week 3.
 - **Week 4:** Pilot readout and **go/no-go**. Messaging, video, one-pager, FAQ and KB article finalised.
 - **Week 5 (launch moment):** GA via the flag for at-risk and renewing accounts; in-app prompt and walkthrough on; coordinator and manager emails sent; release notes published; CS sessions start.

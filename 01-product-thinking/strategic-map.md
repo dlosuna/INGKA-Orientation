@@ -106,7 +106,7 @@ flowchart LR
 
 | # | Assumption | Why it's risky | How to test |
 |---|---|---|---|
-| 1 | Making the workflow after route assignment faster is enough to pull coordinators off WhatsApp | WhatsApp may persist for social or habit reasons, not just because of slowness | 8-week pilot; track full workflow completion and the share of handoffs done in-app |
+| 1 | Making the workflow after route assignment faster is enough to pull coordinators off WhatsApp | WhatsApp may persist for social or habit reasons, not just because of slowness | 4-week controlled pilot (3 vs 3 accounts); track compliance completion against control and the share of handoffs done in-app |
 | 2 | Complexity, not price or routing alone, is the main driver of churn | The competitor may win on price or routing quality | Interviews with at-risk accounts; review why deals were won or lost (complexity is cited by 4 of 5 churning accounts) |
 | 3 | Simplifying compliance logging keeps it complete and audit-ready | Pre-filling or cutting steps could reduce compliance quality | Guardrail on Manager Compliance CSAT; audit sample during the pilot |
 | 4 | Simplifying driver flows won't hurt the enterprise features buyers value | Removing or hiding features could upset admins | Guardrail metric; review with the customer advisory board |

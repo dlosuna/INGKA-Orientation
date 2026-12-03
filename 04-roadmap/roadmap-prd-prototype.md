@@ -2,7 +2,7 @@
 
 ## Your strategic anchors
 - **Persona (M2), who are you solving for?:** **The Dispatcher (Coordinator)** at a regional delivery fleet. They assign routes and run the fleet's day from RouteLogic, and their goal is to see what's really happening on the road and react without chasing drivers.
-- **Primary success metric (M3), your leading indicator:** **Compliance completion rate:** the share of coordinators who complete compliance checks in RouteLogic each day, **48% → ≥65%** within the 8-week pilot. Diagnostic: compliance logging time, 14.6 → ≤5 min. North star: full workflow completion, 18% → ≥36%.
+- **Primary success metric (M3), your leading indicator:** **Compliance completion rate:** the share of coordinators who complete compliance checks in RouteLogic each day, **48% → ≥65%** by the end of the 4-week pilot. Diagnostic: compliance logging time, 14.6 → ≤5 min. North star: full workflow completion, 18% → ≥36%.
 - **Moment of misery (M2), the specific friction blocking the goal:** After assigning routes, the coordinator faces a slow workflow: compliance takes **14.6 min vs a 3-min benchmark**, handoff 11.3 vs 4.5, and the daily report 9.7 vs 3. So **69% abandon RouteLogic** and run the day on WhatsApp (*"We keep a WhatsApp group as the real system"*). The board then falls behind: *"I can't trust the board."*
 - **Guardrail metric (M3), what must not drop or break:** Manager CSAT on **Reporting (stay ≥4.3, today 4.5)** and **Compliance (stay ≥3.8, today 3.9)**. Simplifying the frontline must not erode the enterprise depth or compliance quality the economic buyer pays for.
 
@@ -11,7 +11,7 @@
 
 ## AI scoring · Effort vs Value
 
-*Value: 5 = directly moves compliance completion; 4 = moves full workflow completion (north star). Effort for 5 engineers: 1 = days … 5 = more than the 2-month pilot. Quadrants: Value ≥4 and Effort ≤3 = Quick Win; Value ≥4 and Effort ≥4 = Major Project; Value ≤3 and Effort ≤3 = Fill-In; Value ≤3 and Effort ≥4 = Time Sinker.*
+*Value: 5 = directly moves compliance completion; 4 = moves full workflow completion (north star). Effort for the pilot team (2 engineers, 1 designer, 1 CS lead): 1 = days … 5 = more than the 8-week window (4-week pilot + 4-week GA). Quadrants: Value ≥4 and Effort ≤3 = Quick Win; Value ≥4 and Effort ≥4 = Major Project; Value ≤3 and Effort ≤3 = Fill-In; Value ≤3 and Effort ≥4 = Time Sinker.*
 
 | # | Feature | Value | Effort | Quadrant | Rationale |
 |---|---|:-:|:-:|---|---|
@@ -32,6 +32,6 @@
 - **Did it underweight something your M3 cohort/funnel data strongly supports?:** Yes, **B5**. Its origin is the M3 funnel, which shows a 23-point drop between route assignment and compliance, yet the AI scored it as a Fill-In. I raised it to a Quick Win (see the override above).
 
 ## Generate your interactive roadmap
-- **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** **B1 One-Click Compliance Checklist** (moves the primary metric directly), **B5 Step Progress Indicator** (Effort 1, pulls coordinators from route assignment into compliance) and **B3 Shift Handoff Wizard** (next drop-off, moves the north star). That's about 24 of the 40 engineer-weeks available (5 engineers × 8 weeks). The remaining buffer goes to **B9 Compliance Audit Trail Export** only if Legal or managers need proof that compliance quality holds (Compliance CSAT guardrail ≥3.8).
-- **What I cut, and the “no” I’m protecting the scope from:** **Cut:** B7 Contextual AI ETA (11% adoption), B8 Fleet Analytics Manager View and B10 In-App Coordinator Training. **Deferred to Next:** B4 Mobile-First Dashboard (a Major Project, to revisit once the pilot validates the workflow), B2 Daily Report Auto-Fill (descope to template pre-fill first) and B6 Driver Alerts. **The "no" I'm protecting:** saying no to Sales on the manager dashboard (B8). Managers are already satisfied with Reporting (4.5); our coordinators are the ones abandoning the workflow (69%) and driving the NPS collapse.
+- **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** **Now (4-week pilot):** **B1 One-Click Compliance Checklist** (moves the primary metric directly) and **B5 Step Progress Indicator** (Effort 1, pulls coordinators from route assignment into compliance). This fits the pilot team of 2 engineers for 4 weeks. **Next (GA, weeks 5–8):** **B3 Shift Handoff Wizard** once the pilot validates the pattern, plus **B6 Driver Alerts** and **B9 Compliance Audit Trail Export** if managers need proof that compliance quality holds.
+- **What I cut, and the “no” I’m protecting the scope from:** **Cut:** B7 Contextual AI ETA (11% adoption), B8 Fleet Analytics Manager View and B10 In-App Coordinator Training. **Later:** B4 Mobile-First Dashboard (a Major Project, to revisit once GA validates the workflow) and B2 Daily Report Auto-Fill (descope to template pre-fill first). **The "no" I'm protecting:** saying no to Sales on the manager dashboard (B8). Managers are already satisfied with Reporting (4.5); our coordinators are the ones abandoning the workflow (69%) and driving the NPS collapse.
 - **Prototype/roadmap screenshot link (paste into your deliverables):** _(not filled in)_
